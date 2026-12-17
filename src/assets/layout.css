@@ -1,0 +1,119 @@
+:root {
+  --bg:#f8f7f3; --primary:#c63b22; --primary-dark:#a52e18;
+  --text-light:#686c65; --border:#e7e5de; --text:#202d25;
+  --app-width:100%;
+}
+body {background:var(--bg)}
+#app .app-container {height:100dvh; margin:auto; overflow:hidden}
+.app-container > .view {min-height:0; min-width:0; overflow-wrap:anywhere; scroll-padding-bottom:90px}
+.view .card, .view .stat-card {border-radius:16px; box-shadow:0 3px 12px #22341306}
+.view .btn,.view .input-group :is(input,select,textarea) {border-radius:11px}
+.view .input-group :is(input,select,textarea) {font-size:16px; min-width:0; width:100%;background:white}
+.view button:focus-visible, .view a:focus-visible {outline:3px solid #367862;outline-offset:2px}
+.view .header-main {max-width:1080px;margin:auto}
+.view .app-header {background:#fffefaef;z-index:25;padding-block:14px}
+.view .header-title,.view .header-subtitle {white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin:0;line-height:1.35}
+.view .header-title {font-size:clamp(18px,2vw,23px)}
+.view .header-subtitle {font-size:13px;color:#626d64}
+.view .header-icon-btn {margin:0;padding:0}
+.view .header-actions:empty {display:none}
+.view .header-main {gap:10px}
+.view.auth-screen {display:block;padding:0;background:#f5f2ea;scroll-padding-bottom:0}
+.auth-screen .auth-layout {min-height:100dvh;width:100%;border:0;border-radius:0;box-shadow:none;grid-template-columns:1.04fr 1fr;background:#fffefa}
+.auth-layout .auth-story {min-height:0;padding:clamp(32px,4.6vw,88px);justify-content:space-between}
+.auth-layout .auth-story::before {background:linear-gradient(180deg,#10190ccc,transparent 32%,#16190922 42%,#121c13ee 100%),url('./burger.jpg') 49% center/cover}
+.auth-story .auth-story__brand {display:flex;align-items:center;gap:5px;font-size:26px;letter-spacing:-1px}
+.auth-story__brand i {background:#cc4227;color:white;border-radius:14px;display:grid;place-items:center;width:44px;height:44px;font-size:20px;margin-right:7px}
+.auth-story .auth-story__copy {padding:100px 0 0;margin:0;max-width:580px}
+.auth-story__copy .auth-eyebrow {color:#ffcf99;font-size:11px;font-weight:700;letter-spacing:2px}
+.auth-story .auth-story__copy h1 {max-width:560px;font-size:clamp(40px,4.6vw,80px);line-height:1.03;letter-spacing:-.035em;text-wrap:balance}
+.auth-story .auth-story__copy p {color:#fff9ed}
+.auth-layout .auth-panel {max-width:530px;padding:44px clamp(30px,4vw,60px);min-width:0}
+.auth-panel .auth-form-head h2 {font-size:clamp(32px,3vw,46px);line-height:1.1;letter-spacing:-.03em;margin:10px 0}
+.auth-panel .auth-form-head p {color:#656b64}
+.auth-panel .role-selector {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.auth-panel .role-selector .role-btn {border-radius:12px;min-height:68px;gap:6px;padding:10px 2px}
+.auth-panel .auth-submit {min-height:50px;font-size:16px}
+.auth-error {color:#a52717;background:#fff0e9;padding:10px 14px;border-radius:10px}
+.password-field {position:relative}
+.password-field button {position:absolute;right:2px;top:50%;transform:translateY(-50%);width:44px;height:44px;background:none;border:0;color:#586358;cursor:pointer}
+.auth-panel .password-field input {padding-right:48px}
+.view .home {width:100%;max-width:1120px;margin:auto;padding:22px 24px;gap:18px}
+.home .food-feature {border-radius:22px;min-height:240px}
+.home .food-feature::before {background:linear-gradient(90deg,#11291e 0%,#11291edf 32%,transparent 83%),url('./burger.jpg') right 47%/74% auto no-repeat}
+.home .food-feature h2 {font-size:clamp(34px,4vw,56px);line-height:1.02;margin:8px 0;letter-spacing:-.025em}
+.home .food-feature p {color:#fff}
+.home .rest-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.home .rest-list .rest-card {padding:18px;margin:0;min-width:0;gap:14px}
+.home .rest-img {border-radius:15px;background:#fcf1de;width:64px;height:64px}
+.home .rest-info h3 {margin:0 0 4px}
+.home .chip,.menu-view .cat-tab {border-radius:100px;min-height:40px}
+.home .chip--active,.menu-view .cat-tab--active {background:#214934;color:white;border-color:#214934}
+.home .search__input {border-radius:14px;font-size:16px}
+.menu-view,.bag-view,.rider-view,.view:has(>.tracker) .tracker {max-width:820px;margin-inline:auto}
+.menu-view .app-header {height:78px}
+.menu-view .cat-tabs {top:78px;z-index:15;background:var(--bg)}
+.menu-view .menu-section {scroll-margin-top:146px}
+.menu-view .fab {position:fixed;max-width:750px;margin:auto;border-radius:16px;gap:8px}
+.menu-view .fab__total,.bag-view .checkout-bar__total {white-space:nowrap}
+.menu-view .item-action {flex-shrink:0}
+.menu-view .item-action button {min-height:44px;min-width:44px}
+.view.bag-view {padding-bottom:0}
+.bag-view .cart-item__info {flex:1}
+.bag-view .stepper__btn {height:40px;width:40px}
+.bag-view .checkout-bar {background:#fff;border-radius:18px 18px 0 0;gap:12px;padding:14px 16px max(14px,env(safe-area-inset-bottom))}
+.bag-view .coupon-form input {background:#fafbf7;font-size:16px}
+.bag-view .summary__row {gap:12px}
+.bag-view .summary__row span:last-child {white-space:nowrap}
+.bag-view .address-fields {grid-template-columns:minmax(0,2fr) minmax(86px,1fr)}
+.bag-view .address-fields .input-group {min-width:0;margin:0}
+.admin-shell .campaigns {scroll-margin-top:24px;border-color:#e0e6df;color:#213d30}
+.admin-shell .campaigns button:not(.secondary) {background:#204b37;border-color:#204b37}
+.admin-shell .campaigns label {min-width:0}
+.admin-shell .campaigns input {min-width:0;max-width:100%}
+.admin-shell .admin-sidebar {overflow-y:auto}
+@media(max-width:760px){
+  .auth-layout .auth-story {padding:22px 24px 26px;flex:none}
+  .auth-story .auth-story__brand {font-size:21px}
+  .auth-story__brand i {width:36px;height:36px;border-radius:11px;font-size:16px}
+  .auth-story .auth-story__copy {padding-top:42px}
+  .auth-story .auth-story__copy h1 {font-size:clamp(29px,8vw,38px);max-width:370px;margin:0}
+  .auth-story .auth-story__copy :is(p,.auth-eyebrow) {display:none}
+  .auth-layout .auth-panel {padding:28px 22px 36px;margin:0 auto}
+  .auth-layout:has(.role-selector) .auth-story__copy {display:none}
+  .auth-layout:has(.role-selector) .auth-story {padding-block:16px}
+  .auth-panel .auth-form-head h2 {margin-block:6px}
+  .view .home {padding:14px;gap:14px}
+  .home .food-feature {min-height:180px;padding:22px;border-radius:16px}
+  .home .food-feature::before {background:linear-gradient(90deg,#12291ff5,#12291fb0 45%,#12291f18),url('./burger.jpg') center/cover}
+  .home .food-feature p {max-width:185px;font-size:13px}
+  .home .rest-list .rest-card {padding:13px;gap:10px}
+  .home .rest-img {width:48px;height:48px}
+  .view .app-header {padding-inline:14px}
+  .bag-view .card {padding:16px;margin:12px}
+  .bag-view .checkout-bar__btn {padding:12px 8px;font-size:14px}
+  .bag-view .address-fields input {padding:10px}
+  .bag-view .section-title {font-size:16px}
+  .bag-view .stepper__btn {width:34px}
+  .app-container .tracker {margin:12px}
+}
+@media(max-height:480px){
+  .view .app-header,.menu-view .cat-tabs {position:static}
+  .menu-view .menu-section {scroll-margin-top:8px}
+}
+.menu-view .menu-item {padding-right:8px}
+.menu-view .menu-item .item-price {display:block;margin-top:6px}
+.menu-view .item-info h4 {margin:0}
+.menu-view .fab-spacer {height:100px}
+.view .header-main .logout-btn svg {flex-shrink:0}
+.app-container .view .home {padding-inline:clamp(14px,3vw,28px)}
+.view .auth-form-head .auth-eyebrow {font-size:11px;font-weight:800;letter-spacing:1.8px;color:#b73a22}
+.auth-screen .auth-story__copy h1 {text-shadow:0 2px 14px #0005}
+@media(max-width:480px){
+  .auth-screen .auth-story::before {background:linear-gradient(95deg,#121f16d9,#10191133),url('./burger.jpg') center 48%/cover}
+  .view .auth-layout .auth-panel {padding-block:24px}
+  .view .auth-panel .input-group {margin-bottom:14px}
+  .app-container .view.store-dashboard .dashboard-content {padding-inline:12px}
+  .admin-shell .admin-content .admin-page-heading {flex-wrap:wrap;gap:12px}
+  .admin-shell .campaigns {padding:14px}
+}
